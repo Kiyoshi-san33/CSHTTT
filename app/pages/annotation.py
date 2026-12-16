@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import random
+import re
 
 import streamlit as st
 
@@ -90,12 +91,38 @@ with tab1:
     st.subheader(f"Linh kiện: **{it['component']}**")
     left, right = st.columns([3, 2])
     with left:
-        st.markdown("**Task 2 – Tick vào các câu chứa thông tin SAI sự thật (Factual Error / Hallucination):**")
+        st.markdown("**Task 2 – Tick vào mục chứa thông tin SAI sự thật (Factual Error / Hallucination):**")
+        st.caption("Chỉ tick mục nào có lời giải thích bịa đặt / sai kiến thức kỹ thuật. Nếu đều đúng, ĐỂ TRỐNG toàn bộ mục này.")
         bad = []
-        for s_i, s in enumerate(split_sentences(it["answer"])):
-            if st.checkbox(s, value=s_i in (prev.get("incorrect_sentences") or []),
-                           key=f"s_{it['id']}_{s_i}"):
-                bad.append(s_i)
+        prev_bad = set(prev.get("incorrect_sentences") or [])
+        sents = split_sentences(it["answer"])
+        cur = 0
+        for b_i, raw_ln in enumerate((it["answer"] or "").splitlines()):
+            ln = raw_ln.strip()
+            if not ln:
+                continue
+            matched = []
+            while cur < len(sents) and sents[cur] in ln:
+                matched.append(cur)
+                cur += 1
+            idx = matched[0] if matched else b_i
+            if re.match(r"^\d+[\.\)]\s*", ln):
+                disp = re.sub(r"^(\d+)([\.\)])\s*", r"**\1\\\2** ", ln)
+            elif re.match(r"^[-*•]\s+", ln):
+                disp = re.sub(r"^[-*•]\s+", "• ", ln)
+            else:
+                disp = ln
+            is_prev = any(m in prev_bad for m in (matched or [idx]))
+            c_chk, c_txt = st.columns([0.05, 0.95], vertical_alignment="top")
+            with c_chk:
+                checked = st.checkbox(
+                    f"Mục {b_i + 1}", value=is_prev,
+                    key=f"b_{it['id']}_{b_i}", label_visibility="collapsed",
+                )
+            with c_txt:
+                st.markdown(disp)
+            if checked:
+                bad.append(idx)
     with right:
         st.markdown("**Task 1 – Chọn vật liệu hợp lý (plausible):**")
         pp = prev.get("plausible") or [False] * len(it["materials"])

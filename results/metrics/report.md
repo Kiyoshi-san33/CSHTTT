@@ -15,9 +15,34 @@
 
 > **Lưu ý phương pháp:** Sử dụng nguyên văn prompt Few-shot ở Phụ lục A nhưng chạy trên `openai/gpt-oss-120b` (Adapted Baseline), không phải bản tái lập trực tiếp `Mixtral-8x22B`.
 
-### 2.1 Đánh giá chính thức bởi Người (Human Evaluation)
+### 2.1 Đánh giá chính thức bởi Người (Human Evaluation) (20 linh kiện, 3 annotator: human_duy, human_quan, human_dung)
 
-_Chưa có nhãn cho nhóm này._
+#### Bảng 1 – So sánh với nghiên cứu trước (Adapted Baseline: GPT-OSS 120B, Few-shot Appendix A)
+
+|                                                                                        | COVERAGE@1   | COVERAGE@3   | PRECISION@1   | PRECISION@3   |
+|:---------------------------------------------------------------------------------------|:-------------|:-------------|:--------------|:--------------|
+| Schlipf (2022)                                                                         | 73%          | 40%          | 45%           | 14%           |
+| Eichel et al. (2023)                                                                   | 93%          | 73%          | 62%           | 28%           |
+| Paper (Mixtral-8x22B)                                                                  | 100%         | 100%         | 97%           | 71%           |
+| Adapted Baseline – GPT-OSS 120B (2.1 Đánh giá chính thức bởi Người (Human Evaluation)) | 100.0%       | 55.0%        | 98.0%         | 34.7%         |
+
+
+#### Coverage@n / Precision@n theo ngưỡng số annotator đồng ý
+
+|           | @1     | @2    | @3    |
+|:----------|:-------|:------|:------|
+| COVERAGE  | 100.0% | 85.0% | 55.0% |
+| PRECISION | 98.0%  | 74.5% | 34.7% |
+
+
+#### IAA (Eq. 2) = **0.78** (paper: 0.69)
+
+|            |   human_duy |   human_quan |   human_dung |
+|:-----------|------------:|-------------:|-------------:|
+| human_duy  |      nan    |         0.79 |         0.79 |
+| human_quan |        0.79 |       nan    |         0.76 |
+| human_dung |        0.79 |         0.76 |       nan    |
+
 
 ### 2.2 Đánh giá bổ sung bởi Giám khảo LLM (LLM-as-Judge) (100 linh kiện, 1 annotator: judge_qwen38_27b)
 
@@ -44,13 +69,114 @@ _Chưa có nhãn cho nhóm này._
 _Cần >= 2 annotator để tính ma trận IAA._
 
 
+### 2.3 Độ đồng thuận Người ↔ Giám khảo LLM (Experiment I)
+
+| judge            |   n_materials |   agreement_pct |   cohen_kappa |   mae_material_rating |   mae_explanation_rating |
+|:-----------------|--------------:|----------------:|--------------:|----------------------:|-------------------------:|
+| judge_qwen38_27b |            98 |        0.846939 |    -0.0636758 |                   nan |                      nan |
+
+
 ## 3. Experiment II – Dự đoán kèm giải thích (2 LLM × No-RAG / RAG / CoVe)
 
 > **Quy tắc tách nguồn nhãn:** Các chỉ số chính thức (Coverage@2, Precision@2, Factual Error, Human Rating 1–5, Kendall's τ, Krippendorff's α) chỉ tính từ phiếu của **Người**. Kết quả của **LLM-as-Judge** (`qwen/qwen3.8-27b`) được trình bày ở mục riêng.
 
-### 3.1 Đánh giá chính thức bởi Người (Primary Human Evaluation)
+### 3.1 Đánh giá chính thức bởi Người (Primary Human Evaluation) (9 output, 1 annotator: human_duy; ngưỡng đồng ý = @1) _(hiện có 1 annotator nên tính @1; cần >= 2 để tính @2)_
 
-_Chưa có nhãn cho nhóm này._
+#### Bảng 2a – Task 1: COVERAGE@1
+
+|              | gemini_flash   | gpt_oss_120b   | Average   |
+|:-------------|:---------------|:---------------|:----------|
+| norag        | 100.0%         | 100.0%         | 100.0%    |
+| rag@adapted  | 100.0%         | 100.0%         | 100.0%    |
+| cove@adapted | 100.0%         | 100.0%         | 100.0%    |
+
+
+#### Bảng 2b – Task 1: PRECISION@1
+
+|              | gemini_flash   | gpt_oss_120b   | Average   |
+|:-------------|:---------------|:---------------|:----------|
+| norag        | 100.0%         | 80.0%          | 85.7%     |
+| rag@adapted  | 100.0%         | 81.8%          | 84.6%     |
+| cove@adapted | 100.0%         | 90.0%          | 91.7%     |
+
+
+#### Bảng 3a – Task 2: Tỉ lệ lỗi sự thật / Hallucination Rate (trung bình theo annotator)
+
+|              | gemini_flash   | gpt_oss_120b   | Average   |
+|:-------------|:---------------|:---------------|:----------|
+| norag        | 100.0%         | 100.0%         | 100.0%    |
+| rag@adapted  | 0.0%           | 100.0%         | 66.7%     |
+| cove@adapted | 0.0%           | 100.0%         | 66.7%     |
+
+
+_Theo tiêu chí 'ít nhất 1 annotator đánh dấu lỗi':_
+
+|              | gemini_flash   | gpt_oss_120b   | Average   |
+|:-------------|:---------------|:---------------|:----------|
+| norag        | 100.0%         | 100.0%         | 100.0%    |
+| rag@adapted  | 0.0%           | 100.0%         | 66.7%     |
+| cove@adapted | 0.0%           | 100.0%         | 66.7%     |
+
+
+#### Bảng 4a – Task 3: Điểm chất lượng dự đoán vật liệu (1–5)
+
+|              |   gemini_flash |   gpt_oss_120b |   Average |
+|:-------------|---------------:|---------------:|----------:|
+| norag        |              3 |            4   |      3.67 |
+| rag@adapted  |              2 |            4.5 |      3.67 |
+| cove@adapted |              3 |            4   |      3.67 |
+
+
+#### Bảng 4b – Task 4: Điểm chất lượng lời giải thích (1–5)
+
+|              |   gemini_flash |   gpt_oss_120b |   Average |
+|:-------------|---------------:|---------------:|----------:|
+| norag        |              3 |            4.5 |      4    |
+| rag@adapted  |              4 |            4.5 |      4.33 |
+| cove@adapted |              3 |            4   |      3.67 |
+
+
+#### Bảng 3b – Task 5: Vị trí xếp hạng trung bình (0 = tốt nhất, thấp hơn = tốt hơn)
+
+|              | gemini_flash   | gpt_oss_120b   | Average   |
+|:-------------|:---------------|:---------------|:----------|
+| norag        | —              | —              | —         |
+| rag@adapted  | —              | —              | —         |
+| cove@adapted | —              | —              | —         |
+
+
+#### Bảng 7 – Coverage@n & Precision@n theo các ngưỡng n
+
+|              | COV@1   | PREC@1   |
+|:-------------|:--------|:---------|
+| norag        | 100.0%  | 85.7%    |
+| rag@adapted  | 100.0%  | 84.6%    |
+| cove@adapted | 100.0%  | 91.7%    |
+
+
+#### Bảng 9 – PRECISION@1 của vật liệu đầu vs cuối danh sách
+
+|              | First material   | Last material   |
+|:-------------|:-----------------|:----------------|
+| norag        | 100.0%           | 66.7%           |
+| rag@adapted  | 100.0%           | 33.3%           |
+| cove@adapted | 100.0%           | 66.7%           |
+
+
+#### Bảng 6 – Độ đồng thuận giữa các annotator trong nhóm
+
+| Chỉ số                  |   Thực nghiệm |   Paper |
+|:------------------------|--------------:|--------:|
+| IAA Eq.2 (Task 1)       |           nan |    0.63 |
+| Krippendorff α (Task 3) |           nan |   -0.22 |
+| Krippendorff α (Task 4) |           nan |   -0.23 |
+| Kendall τ (Task 5)      |           nan |    0.24 |
+
+
+#### Kiểm định Wilcoxon (No-RAG so với RAG / CoVe)
+
+_Chưa đủ cặp dữ liệu để kiểm định._
+
 
 ### 3.2 Đánh giá bổ sung bởi Giám khảo LLM (Supplementary LLM-as-Judge) (300 output, 1 annotator: judge_qwen38_27b; ngưỡng đồng ý = @1) _(hiện có 1 annotator nên tính @1; cần >= 2 để tính @2)_
 
@@ -153,4 +279,11 @@ _Theo tiêu chí 'ít nhất 1 annotator đánh dấu lỗi':_
 | norag vs cove@adapted | explanation_rating |     100 |       4.77 |             4.64 |    0.1044 |
 | norag vs rag@adapted  | material_rating    |     100 |       4.69 |             4.46 |    0.0071 |
 | norag vs rag@adapted  | explanation_rating |     100 |       4.77 |             4.62 |    0.0808 |
+
+
+### 3.3 Độ đồng thuận Người ↔ Giám khảo LLM (Experiment II)
+
+| judge            |   n_materials |   agreement_pct |   cohen_kappa |   mae_material_rating |   mae_explanation_rating |
+|:-----------------|--------------:|----------------:|--------------:|----------------------:|-------------------------:|
+| judge_qwen38_27b |            39 |        0.871795 |           nan |               1.22222 |                  1.11111 |
 

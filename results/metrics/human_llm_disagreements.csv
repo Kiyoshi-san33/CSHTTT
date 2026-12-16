@@ -1,0 +1,21 @@
+﻿item_id,component,model,method,material,human_plausible,human_votes,judge,judge_plausible
+door hinge||gpt_oss_120b||few-shot,door hinge,gpt_oss_120b,few-shot,polymer,False,1/3,judge_qwen38_27b,True
+drive shaft||gpt_oss_120b||few-shot,drive shaft,gpt_oss_120b,few-shot,carbon fiber composite,False,1/2,judge_qwen38_27b,True
+fuel pressure regulator||gpt_oss_120b||few-shot,fuel pressure regulator,gpt_oss_120b,few-shot,rubber,False,1/2,judge_qwen38_27b,True
+fuel pump||gpt_oss_120b||few-shot,fuel pump,gpt_oss_120b,few-shot,cast iron,True,2/2,judge_qwen38_27b,False
+head restraint||gpt_oss_120b||few-shot,head restraint,gpt_oss_120b,few-shot,steel,False,1/3,judge_qwen38_27b,True
+high-pressure fuel pump||gpt_oss_120b||few-shot,high-pressure fuel pump,gpt_oss_120b,few-shot,titanium,True,2/2,judge_qwen38_27b,False
+refrigerant bypass valve||gpt_oss_120b||few-shot,refrigerant bypass valve,gpt_oss_120b,few-shot,PTFE,False,0/1,judge_qwen38_27b,True
+seat cover||gpt_oss_120b||few-shot,seat cover,gpt_oss_120b,few-shot,vinyl,False,1/3,judge_qwen38_27b,True
+tie rod end||gpt_oss_120b||few-shot,tie rod end,gpt_oss_120b,few-shot,stainless steel,True,3/3,judge_qwen38_27b,False
+tie rod end||gpt_oss_120b||few-shot,tie rod end,gpt_oss_120b,few-shot,aluminum alloy,True,2/3,judge_qwen38_27b,False
+tie rod end||gpt_oss_120b||few-shot,tie rod end,gpt_oss_120b,few-shot,bronze,False,1/3,judge_qwen38_27b,True
+valve cover gasket||gpt_oss_120b||few-shot,valve cover gasket,gpt_oss_120b,few-shot,EPDM,False,1/3,judge_qwen38_27b,True
+valve cover gasket||gpt_oss_120b||few-shot,valve cover gasket,gpt_oss_120b,few-shot,fluorocarbon (Viton),False,1/3,judge_qwen38_27b,True
+valve spring||gpt_oss_120b||few-shot,valve spring,gpt_oss_120b,few-shot,alloy steel,False,1/2,judge_qwen38_27b,True
+valve spring||gpt_oss_120b||few-shot,valve spring,gpt_oss_120b,few-shot,titanium,False,0/2,judge_qwen38_27b,True
+fuel pump||gpt_oss_120b||cove@adapted,fuel pump,gpt_oss_120b,cove@adapted,"Elastomer (nitrile rubber, fluoro‑elastomer such as Viton)",False,0/1,judge_qwen38_27b,True
+fuel pump||gpt_oss_120b||rag@adapted,fuel pump,gpt_oss_120b,rag@adapted,Steel (stainless or carbon steel),False,0/1,judge_qwen38_27b,True
+radiator hose||gpt_oss_120b||norag,radiator hose,gpt_oss_120b,norag,Steel Braid,False,0/1,judge_qwen38_27b,True
+radiator hose||gpt_oss_120b||norag,radiator hose,gpt_oss_120b,norag,PVC (Polyvinyl Chloride),False,0/1,judge_qwen38_27b,True
+radiator hose||gpt_oss_120b||rag@adapted,radiator hose,gpt_oss_120b,rag@adapted,PTFE (Teflon) coating,False,0/1,judge_qwen38_27b,True

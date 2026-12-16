@@ -10,7 +10,25 @@
     "passage_overlap": 50
   },
   "exp1": {
-    "human": {},
+    "human": {
+      "n_items": 20,
+      "annotators": [
+        "human_duy",
+        "human_quan",
+        "human_dung"
+      ],
+      "iaa": 0.7830419524131491,
+      "coverage": {
+        "1": 1.0,
+        "2": 0.85,
+        "3": 0.55
+      },
+      "precision": {
+        "1": 0.9795918367346939,
+        "2": 0.7448979591836735,
+        "3": 0.3469387755102041
+      }
+    },
     "llm_judge": {
       "n_items": 100,
       "annotators": [
@@ -25,13 +43,318 @@
       }
     },
     "human_llm_agreement": {
-      "n_common_items": 0,
-      "per_judge": [],
-      "disagreements": []
+      "n_common_items": 20,
+      "per_judge": [
+        {
+          "judge": "judge_qwen38_27b",
+          "n_materials": 98,
+          "agreement_pct": 0.8469387755102041,
+          "cohen_kappa": -0.06367583212735162,
+          "mae_material_rating": NaN,
+          "mae_explanation_rating": NaN
+        }
+      ],
+      "disagreements": [
+        {
+          "item_id": "door hinge||gpt_oss_120b||few-shot",
+          "component": "door hinge",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "polymer",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "drive shaft||gpt_oss_120b||few-shot",
+          "component": "drive shaft",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "carbon fiber composite",
+          "human_plausible": false,
+          "human_votes": "1/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "fuel pressure regulator||gpt_oss_120b||few-shot",
+          "component": "fuel pressure regulator",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "rubber",
+          "human_plausible": false,
+          "human_votes": "1/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "fuel pump||gpt_oss_120b||few-shot",
+          "component": "fuel pump",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "cast iron",
+          "human_plausible": true,
+          "human_votes": "2/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": false
+        },
+        {
+          "item_id": "head restraint||gpt_oss_120b||few-shot",
+          "component": "head restraint",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "steel",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "high-pressure fuel pump||gpt_oss_120b||few-shot",
+          "component": "high-pressure fuel pump",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "titanium",
+          "human_plausible": true,
+          "human_votes": "2/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": false
+        },
+        {
+          "item_id": "refrigerant bypass valve||gpt_oss_120b||few-shot",
+          "component": "refrigerant bypass valve",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "PTFE",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "seat cover||gpt_oss_120b||few-shot",
+          "component": "seat cover",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "vinyl",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "tie rod end||gpt_oss_120b||few-shot",
+          "component": "tie rod end",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "stainless steel",
+          "human_plausible": true,
+          "human_votes": "3/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": false
+        },
+        {
+          "item_id": "tie rod end||gpt_oss_120b||few-shot",
+          "component": "tie rod end",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "aluminum alloy",
+          "human_plausible": true,
+          "human_votes": "2/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": false
+        },
+        {
+          "item_id": "tie rod end||gpt_oss_120b||few-shot",
+          "component": "tie rod end",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "bronze",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "valve cover gasket||gpt_oss_120b||few-shot",
+          "component": "valve cover gasket",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "EPDM",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "valve cover gasket||gpt_oss_120b||few-shot",
+          "component": "valve cover gasket",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "fluorocarbon (Viton)",
+          "human_plausible": false,
+          "human_votes": "1/3",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "valve spring||gpt_oss_120b||few-shot",
+          "component": "valve spring",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "alloy steel",
+          "human_plausible": false,
+          "human_votes": "1/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "valve spring||gpt_oss_120b||few-shot",
+          "component": "valve spring",
+          "model": "gpt_oss_120b",
+          "method": "few-shot",
+          "material": "titanium",
+          "human_plausible": false,
+          "human_votes": "0/2",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        }
+      ]
     }
   },
   "exp2": {
-    "human": {},
+    "human": {
+      "n_outputs": 9,
+      "annotators": [
+        "human_duy"
+      ],
+      "agreement_n": 1,
+      "iaa": NaN,
+      "alpha_task3": NaN,
+      "alpha_task4": NaN,
+      "kendall_tau": NaN,
+      "coverage": {
+        "gemini_flash": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        },
+        "gpt_oss_120b": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        },
+        "Average": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        }
+      },
+      "precision": {
+        "gemini_flash": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        },
+        "gpt_oss_120b": {
+          "norag": "80.0%",
+          "rag@adapted": "81.8%",
+          "cove@adapted": "90.0%"
+        },
+        "Average": {
+          "norag": "85.7%",
+          "rag@adapted": "84.6%",
+          "cove@adapted": "91.7%"
+        }
+      },
+      "factual_error_mean": {
+        "gemini_flash": {
+          "norag": "100.0%",
+          "rag@adapted": "0.0%",
+          "cove@adapted": "0.0%"
+        },
+        "gpt_oss_120b": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        },
+        "Average": {
+          "norag": "100.0%",
+          "rag@adapted": "66.7%",
+          "cove@adapted": "66.7%"
+        }
+      },
+      "factual_error_any": {
+        "gemini_flash": {
+          "norag": "100.0%",
+          "rag@adapted": "0.0%",
+          "cove@adapted": "0.0%"
+        },
+        "gpt_oss_120b": {
+          "norag": "100.0%",
+          "rag@adapted": "100.0%",
+          "cove@adapted": "100.0%"
+        },
+        "Average": {
+          "norag": "100.0%",
+          "rag@adapted": "66.7%",
+          "cove@adapted": "66.7%"
+        }
+      },
+      "material_rating": {
+        "gemini_flash": {
+          "norag": "3.00",
+          "rag@adapted": "2.00",
+          "cove@adapted": "3.00"
+        },
+        "gpt_oss_120b": {
+          "norag": "4.00",
+          "rag@adapted": "4.50",
+          "cove@adapted": "4.00"
+        },
+        "Average": {
+          "norag": "3.67",
+          "rag@adapted": "3.67",
+          "cove@adapted": "3.67"
+        }
+      },
+      "explanation_rating": {
+        "gemini_flash": {
+          "norag": "3.00",
+          "rag@adapted": "4.00",
+          "cove@adapted": "3.00"
+        },
+        "gpt_oss_120b": {
+          "norag": "4.50",
+          "rag@adapted": "4.50",
+          "cove@adapted": "4.00"
+        },
+        "Average": {
+          "norag": "4.00",
+          "rag@adapted": "4.33",
+          "cove@adapted": "3.67"
+        }
+      },
+      "avg_rank": {
+        "gemini_flash": {
+          "norag": "—",
+          "rag@adapted": "—",
+          "cove@adapted": "—"
+        },
+        "gpt_oss_120b": {
+          "norag": "—",
+          "rag@adapted": "—",
+          "cove@adapted": "—"
+        },
+        "Average": {
+          "norag": "—",
+          "rag@adapted": "—",
+          "cove@adapted": "—"
+        }
+      },
+      "wilcoxon": []
+    },
     "llm_judge": {
       "n_outputs": 300,
       "annotators": [
@@ -197,9 +520,74 @@
       ]
     },
     "human_llm_agreement": {
-      "n_common_items": 0,
-      "per_judge": [],
-      "disagreements": []
+      "n_common_items": 9,
+      "per_judge": [
+        {
+          "judge": "judge_qwen38_27b",
+          "n_materials": 39,
+          "agreement_pct": 0.8717948717948718,
+          "cohen_kappa": NaN,
+          "mae_material_rating": 1.2222222222222223,
+          "mae_explanation_rating": 1.1111111111111112
+        }
+      ],
+      "disagreements": [
+        {
+          "item_id": "fuel pump||gpt_oss_120b||cove@adapted",
+          "component": "fuel pump",
+          "model": "gpt_oss_120b",
+          "method": "cove@adapted",
+          "material": "Elastomer (nitrile rubber, fluoro‑elastomer such as Viton)",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "fuel pump||gpt_oss_120b||rag@adapted",
+          "component": "fuel pump",
+          "model": "gpt_oss_120b",
+          "method": "rag@adapted",
+          "material": "Steel (stainless or carbon steel)",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "radiator hose||gpt_oss_120b||norag",
+          "component": "radiator hose",
+          "model": "gpt_oss_120b",
+          "method": "norag",
+          "material": "Steel Braid",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "radiator hose||gpt_oss_120b||norag",
+          "component": "radiator hose",
+          "model": "gpt_oss_120b",
+          "method": "norag",
+          "material": "PVC (Polyvinyl Chloride)",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        },
+        {
+          "item_id": "radiator hose||gpt_oss_120b||rag@adapted",
+          "component": "radiator hose",
+          "model": "gpt_oss_120b",
+          "method": "rag@adapted",
+          "material": "PTFE (Teflon) coating",
+          "human_plausible": false,
+          "human_votes": "0/1",
+          "judge": "judge_qwen38_27b",
+          "judge_plausible": true
+        }
+      ]
     }
   }
 }
